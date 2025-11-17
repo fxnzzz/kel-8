@@ -1,0 +1,771 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Kelompok 8 — Landing Page Final</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* root (biar sigma)*/
+:root {
+  --bg: #f6f7f3;
+  --text: #0b0b0b;
+  --muted: rgba(0,0,0,0.66);
+  --green: #14a83a;
+  --max-width: 1500px;
+  --card-w: 300px;
+  --card-h: 420px;
+  --img-w: 200px;
+  --img-h: 200px;
+  --card-radius: 18px;
+  --img-radius: 16px;
+  --card-padding: 22px;
+  --img-padding: 12px;
+  --gap: 64px;
+}
+/* reset */
+* { box-sizing: border-box; margin: 0; padding: 0 }
+html, body { 
+  height: 100%;
+  /* scroll-behavior: smooth */
+  scroll-behavior: smooth; 
+}
+body {
+  font-family: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, Arial;
+  background: var(--bg);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  line-height: 1.45;
+}
+
+/* splash anim */
+#splash-overlay {
+  position: fixed; inset: 0; background: #000;
+  display: flex; align-items: center; justify-content: center;
+  z-index: 99999; opacity: 1; visibility: visible; will-change: opacity, visibility;
+  transition: opacity 520ms ease, visibility 0s 520ms; 
+}
+#splash-logo {
+  width: 96px; height: 96px; object-fit: contain; filter: invert(1) brightness(1.3);
+  animation: floatUpDown 3000ms ease-in-out infinite; will-change: transform;
+  transition: transform 520ms ease, opacity 520ms ease;
+}
+@keyframes floatUpDown {
+  0%   { transform: translateY(0) scale(1); }
+  50%  { transform: translateY(-10px) scale(1.05); }
+  100% { transform: translateY(0) scale(1); }
+}
+.splash-fadeout { 
+    opacity: 0 !important; visibility: hidden !important; pointer-events: none; 
+}
+
+/* header nav */
+header {
+  position: fixed; inset: 0 0 auto 0;
+  display: flex; justify-content: center; z-index: 100;
+  background: rgba(255,255,255,0.28); backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid rgba(255,255,255,0.35);
+}
+.nav {
+  width: 100%; max-width: var(--max-width);
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 22px 64px;
+}
+.brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: inherit }
+.brand img { width: 40px; height: 40px; object-fit: contain }
+nav ul { 
+  display: flex; gap: 34px; list-style: none; padding-left: 0; 
+  font-weight: 600; font-size: 15px 
+}
+nav a { color: var(--muted); text-decoration: none }
+nav a:hover { color: var(--text); text-decoration: underline; text-underline-offset: 6px }
+
+/* hero section */
+main { min-height: 100vh }
+.hero { position: relative; width: 100%; min-height: 100vh; overflow: hidden }
+.hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: right center; display: block }
+.hero .content { position: relative; z-index: 2; width: 520px; transform: translateX(380px); margin-top: 480px; padding: 0 40px 0 28px }
+.hero h1 { font-weight: 900; font-size: 68px; line-height: 1; margin-bottom: 14px }
+.hero .underline { width: 64px; height: 6px; background: var(--text); border-radius: 3px; margin: 14px 0 20px }
+.hero .lead { font-weight: 600; font-size: 18px; color: var(--muted); margin-bottom: 22px }
+.cta { display: inline-block; background: linear-gradient(180deg, var(--green), #119a2b); color: #fff; padding: 14px 34px; border-radius: 999px; text-decoration: none; font-weight: 800 }
+
+/* about */
+.about { max-width: 1400px; margin: 110px auto; padding: 90px; text-align: center; background: #fff; border-radius: 20px; box-shadow: 0 14px 36px rgba(0,0,0,0.06); }
+.about h2 { font-size: 48px; font-weight: 800; margin-bottom: 18px }
+.about .bar { width: 360px; height: 6px; background: var(--green); margin: 16px auto 40px; border-radius: 3px }
+.about p { font-size: 20px; color: var(--muted); line-height: 1.9; margin-bottom: 30px; max-width: 1000px; margin-left: auto; margin-right: auto }
+
+/* anim entrance */
+@keyframes fadeInUpStagger {
+  0% { opacity: 0; transform: translateY(40px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+.card-entrance {
+  opacity: 0; 
+  animation: fadeInUpStagger 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards; 
+  animation-play-state: paused; 
+}
+
+
+/* cards row layout (analisis & produk) */
+.cards-row {
+  display: flex; justify-content: center; align-items: flex-start;
+  gap: var(--gap); margin-top: 20px;
+}
+.produk-row {
+  display: flex; justify-content: center; align-items: flex-start;
+  gap: var(--gap); margin-top: 20px;
+  flex-wrap: wrap; 
+  max-width: 1030px; 
+  margin-left: auto; margin-right: auto;
+}
+
+/* card base style */
+.cards-row .card, .produk-row .produk-item, .flip-card {
+  width: var(--card-w); height: var(--card-h); padding: 0; background: transparent; 
+  border-radius: var(--card-radius); border: 1px solid rgba(0,0,0,0.05);
+  box-shadow: 0 12px 36px rgba(0,0,0,0.06);
+  transition: transform .22s ease, box-shadow .22s ease; box-sizing: border-box;
+  perspective: 1200px; cursor: pointer; position: relative;
+}
+.cards-row .card:hover, .produk-row .produk-item:hover, .flip-card:hover { 
+  transform: translateY(-6px); box-shadow: 0 18px 40px rgba(0,0,0,0.08); 
+}
+
+/* image frame */
+.card-imgbox, .cards-row .card-figure, .produk-row .produk-figure, 
+.flip-front .card-figure, .flip-front .produk-figure {
+  width: var(--img-w); height: var(--img-h); padding: var(--img-padding);
+  background: #fff; border-radius: var(--img-radius); border: 2px solid rgba(0,0,0,0.08);
+  margin-bottom: 18px; display: flex; align-items: center; justify-content: center;
+  overflow: hidden;
+}
+.card-imgbox img, .cards-row .card-figure img, .produk-row .produk-figure img, 
+.flip-front .produk-figure img {
+  width: 100%; height: 100%; object-fit: contain; display: block; transition: transform .28s ease;
+}
+
+/* card titles */
+.cards-row .card h4, .produk-row .produk-item h4, .flip-front h4 {
+  font-size: 20px; font-weight: 700; margin: 6px 0 18px; text-align: center; color: var(--text); max-width: 240px;
+}
+
+/* flip card logic */
+.flip-card { perspective: 1200px; cursor: pointer; position: relative; }
+.flip-inner {
+  position: relative; width: 100%; height: 100%;
+  transition: transform 0.7s cubic-bezier(.2,.9,.3,1);
+  transform-style: preserve-3d; border-radius: inherit;
+}
+.flip-card.is-flipped .flip-inner { transform: rotateY(180deg); }
+.card-face, .produk-face {
+  position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden;
+  display: flex; flex-direction: column; align-items: center; justify-content: flex-start;
+  border-radius: inherit; padding: var(--card-padding); box-sizing: border-box;
+}
+.flip-front { z-index: 2; background: #fff; transform: translateZ(1px); } 
+.flip-back {
+  transform: rotateY(180deg) translateZ(1px); background: var(--green); color: #fff;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; 
+  gap: 18px; text-align: center; padding: var(--card-padding); box-sizing: border-box;
+}
+.flip-back p { color: #fff; font-size: 15px; line-height: 1.5; max-width: 220px; margin: 0 auto; }
+.learn-btn {
+  display: inline-block; background: #fff; color: #0b0b0b; padding: 10px 20px; 
+  border-radius: 999px; font-weight: 700; text-decoration: none;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.18); transition: transform .18s ease;
+}
+.learn-btn:hover { transform: translateY(-4px); filter: brightness(.95); }
+
+/* analisis & produk heading */
+.analisis { max-width: 1500px; margin: 100px auto; padding: 50px 32px; text-align: center }
+.analisis h3 { font-size: 38px; font-weight: 800; margin-bottom: 22px }
+.analisis .bar { width: 180px; height: 6px; background: var(--green); margin: 10px auto 36px; border-radius: 3px }
+.produk { max-width: 1500px; margin: 120px auto; padding: 40px 32px; text-align: center }
+.produk h3 { font-size: 38px; font-weight: 800; margin-bottom: 18px }
+.produk .bar { width: 180px; height: 6px; background: var(--green); margin: 10px auto 36px; border-radius: 3px }
+
+/* produk card override (centering fix) */
+.produk-row .flip-back {
+  display: flex !important; flex-direction: column !important; justify-content: center !important; 
+  align-items: center !important; gap: 24px !important; padding: 28px !important; 
+  box-sizing: border-box !important; text-align: center !important; height: 100% !important; 
+}
+.produk-row .flip-back p {
+  margin: 0 !important; max-width: 260px; line-height: 1.6; font-size: 15px; color: #ffffff; opacity: 0.98;
+}
+.produk-row .flip-back .learn-btn {
+  margin: 0 !important; align-self: center !important; padding: 12px 28px; font-weight: 800;
+}
+.produk-row .flip-inner { min-height: 420px; box-sizing: border-box; }
+
+/* contact */
+.kontak { background: #cfe3cd; padding: 100px 0; text-align: center; }
+.kontak h3 { font-size: 42px; font-weight: 800; margin-bottom: 14px }
+.kontak .deskripsi { font-size: 18px; color: var(--muted); margin-bottom: 50px; line-height: 1.6 }
+.formulir { width: 600px; margin: 0 auto; display: flex; flex-direction: column; gap: 28px }
+.formulir input, .formulir textarea { width: 100%; padding: 16px 20px; border-radius: 20px; border: 2px solid #222; font-size: 17px; outline: none }
+.formulir input:focus, .formulir textarea:focus { border-color: var(--green); box-shadow: 0 0 0 4px rgba(20,168,58,0.15) }
+.formulir button { width: 100%; padding: 16px 20px; border-radius: 25px; border: none; background: var(--green); color: #fff; font-weight: 800; font-size: 18px; cursor: pointer }
+.formulir button:hover { background: #119a2b; transform: scale(1.03) }
+
+/* anggota & easter egg */
+.anggota { background: #cfe3cd; padding: 100px 0 120px; text-align: center }
+.anggota h3 { font-size: 42px; font-weight: 800; margin-bottom: 60px }
+.anggota-row { display: flex; justify-content: center; align-items: flex-start; gap: 120px; max-width: 1400px; margin: 0 auto }
+.anggota-card { width: 300px; text-align: center; color: var(--text); position: relative; }
+.anggota-foto { width: 200px; height: 200px; border-radius: 50%; overflow: hidden; margin: 0 auto 20px; border: 4px solid #fff; box-shadow: 0 8px 24px rgba(0,0,0,0.15) }
+.anggota-foto img { width: 100%; height: 100%; object-fit: cover; display: block }
+.anggota-card p { margin: 6px 0; font-weight: 500 }
+
+/* anggota flip circle */
+.anggota-flip { width: 200px; height: 200px; border-radius: 50%; perspective: 900px; margin: 0 auto 20px; position: relative; }
+.anggota-inner { width: 100%; height: 100%; position: relative; transition: transform .7s cubic-bezier(.2,.9,.3,1); transform-style: preserve-3d; border-radius: 50%; }
+.anggota-card.is-flipped .anggota-inner { transform: rotateY(180deg); }
+.anggota-face { position: absolute; inset: 0; backface-visibility: hidden; border-radius: 50%; overflow: hidden; display: flex; align-items: center; justify-content: center; border: 4px solid #fff; box-shadow: 0 6px 20px rgba(0,0,0,0.18); }
+.anggota-front img, .anggota-back img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.anggota-back { transform: rotateY(180deg); background: linear-gradient(180deg, rgba(20,168,58,0.06), rgba(20,168,58,0.12)); border: 4px solid rgba(255,255,255,0.02); box-shadow: 0 10px 28px rgba(0,0,0,0.12); }
+.anggota-back .caption { position: absolute; bottom: 8px; left: 0; right: 0; text-align: center; font-size: 13px; color: #fff; text-shadow: 0 2px 6px rgba(0,0,0,0.45); padding: 6px 8px; pointer-events: none; font-weight: 600; }
+
+/* footer */
+.site-footer {
+  background: #222831; color: #dfe6e9; margin-top: 48px; font-family: "Poppins", system-ui, Arial, sans-serif;
+}
+.site-wrap {
+  max-width: 1400px; margin: 40px auto 0; padding: 44px 48px;
+  display: grid; grid-template-columns: 360px 120px 1fr 1fr 220px; gap: 28px; align-items: start;
+}
+.f-col { display: block; min-width: 0; }
+.f-brand .f-logo { display: flex; align-items: center; gap: 12px; text-decoration: none; color: inherit; }
+.f-logo img { width: 40px; height: 40px; object-fit: contain; border-radius: 6px; filter: invert(1) sepia(0) saturate(0) brightness(1.15); }
+.f-logo span { font-weight: 700; font-size: 16px; color: #dfe6e9; }
+.f-text { color: rgba(223,230,233,0.9); margin-top: 12px; line-height: 1.6; font-size: 14px; max-width: 360px; }
+.f-social { margin-top: 16px; display: flex; gap: 12px; align-items: center }
+.social {
+  display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px;
+  border-radius: 8px; background: transparent; border: 1px solid rgba(255,255,255,0.06); padding: 6px;
+  transition: transform .14s ease, background .14s ease, box-shadow .14s ease;
+}
+.social img {
+  width: 100%; height: 100%; object-fit: contain; filter: invert(1) sepia(0) saturate(0) brightness(1.15);
+}
+.social:hover { transform: translateY(-3px) scale(1.03); background: rgba(255,255,255,0.04); box-shadow: 0 6px 18px rgba(0,0,0,0.12); }
+.footer-logos { display: flex; gap: 16px; margin-top: 22px; align-items: center }
+.footer-logos img {
+  width: 48px; height: 48px; object-fit: contain; filter: drop-shadow(0 2px 6px rgba(0,0,0,0.25));
+  transition: transform .16s ease, opacity .12s ease; border-radius: 6px;
+}
+.footer-logos a:hover img { transform: translateY(-4px) scale(1.03) }
+.f-links h4, .f-contact h4 { font-size: 15px; color: #fff; margin: 0 0 12px; font-weight: 700 }
+.f-links ul { list-style: none; padding: 0; margin: 0 }
+.f-links li { margin: 8px 0 }
+.f-links a {
+  color: rgba(223,230,233,0.85); text-decoration: none; font-size: 14px; display: inline-block;
+}
+.f-links a:hover { color: #ffffff; text-decoration: underline }
+.f-links .group { margin-bottom: 18px }
+.f-col.f-contact { transform: translateX(125px); text-align: left; }
+.f-contact p { margin: 8px 0; color: rgba(223,230,233,0.9); font-size: 14px }
+.f-bottom {
+  border-top: 1px solid rgba(255,255,255,0.03); padding: 14px 0 34px; text-align: center;
+  color: rgba(223,230,233,0.7); font-size: 13px;
+}
+.site-wrap h4 { margin: 0; font-weight: 700 }
+.f-brand {
+  display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; padding-top: 4px;
+}
+.f-brand .f-logo { margin-bottom: 8px; }
+.mini-confetti { position: fixed; border-radius: 4px; pointer-events: none; z-index: 99999; }
+</style>
+</head>
+<body>
+<div id="splash-overlay">
+  <img id="splash-logo" src="https://www.svgrepo.com/show/503405/leaf.svg">
+</div>
+  <header>
+    <div class="nav">
+      <a class="brand" href="#"><img src="https://files.catbox.moe/y21lmm.png" alt="Logo"><span class="name">Kelompok 8</span></a>
+      <nav><ul>
+        <li><a href="#beranda">Beranda</a></li>
+        <li><a href="#tentang">Tentang</a></li>
+        <li><a href="#analisis">Analisis</a></li>
+        <li><a href="#produk">Produk</a></li>
+        <li><a href="#kontak">Kontak</a></li>
+      </ul></nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="beranda">
+      <img src="https://files.catbox.moe/itnn6h.png" alt="">
+      <div class="content">
+        <h1>Buka Jalan Menuju<br>Masa Depan Yang<br>Lebih Hijau</h1>
+        <div class="underline"></div>
+        <p class="lead">Kini Hanya<br>Selangkah Lagi!</p>
+        <a class="cta" href="#tentang">Mulai Sekarang ›</a>
+      </div>
+    </section>
+
+    <section class="about card-entrance" id="tentang">
+      <h2>Tentang Kami</h2>
+      <div class="bar" aria-hidden="true"></div>
+      <p>Kami adalah generasi yang percaya bahwa masa depan bisa lebih hijau, bersih, dan penuh harapan.</p>
+      <p>Kelompok 8 hadir untuk menjadi bagian dari solusi — mengubah kesadaran menjadi tindakan nyata.</p>
+      <p>Melalui proyek-proyek kreatif, edukasi lingkungan, dan inovasi berbasis alam, kami berupaya membangun hubungan harmonis antara manusia dan bumi.</p>
+      <p>Kami tidak hanya bermimpi tentang bumi yang hijau — kami bekerja untuk mewujudkannya.</p>
+    </section>
+
+    <section class="analisis" id="analisis">
+      <h3>ANALISIS</h3>
+      <div class="bar" aria-hidden="true"></div>
+
+      <div class="cards-row" role="list">
+        <article class="card flip-card card-entrance" role="listitem" tabindex="0" data-link="lho.html" style="animation-delay: 0.0s;">
+          <div class="flip-inner">
+            <div class="flip-front card-face">
+              <div class="card-figure card-imgbox"><img src="https://files.catbox.moe/76ldea.jpg" alt="Teks Laporan Hasil Observasi"></div>
+              <h4>Teks Laporan Hasil Observasi</h4>
+            </div>
+            <div class="flip-back card-face">
+              <p>Ringkasan singkat tentang Teks Laporan Hasil Observasi. Klik learn more untuk baca lengkap.</p>
+              <a class="learn-btn" href="lho.html">LEARN MORE ›</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card flip-card card-entrance" role="listitem" tabindex="0" data-link="report.html" style="animation-delay: 0.15s;">
+          <div class="flip-inner">
+            <div class="flip-front card-face">
+              <div class="card-figure card-imgbox"><img src="https://files.catbox.moe/b7y70y.jpg" alt="Report Text"></div>
+              <h4>Report Text</h4>
+            </div>
+            <div class="flip-back card-face">
+              <p>Ringkasan singkat tentang Report Text. Klik learn more untuk baca lengkap.</p>
+              <a class="learn-btn" href="report.html">LEARN MORE ›</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card flip-card card-entrance" role="listitem" tabindex="0" data-link="spltv.html" style="animation-delay: 0.30s;">
+          <div class="flip-inner">
+            <div class="flip-front card-face">
+              <div class="card-figure card-imgbox"><img src="https://files.catbox.moe/hbs73l.jpg" alt="SPLTV"></div>
+              <h4>SPLTV</h4>
+            </div>
+            <div class="flip-back card-face">
+              <p>Ringkasan singkat tentang SPLTV. Klik learn more untuk baca lengkap.</p>
+              <a class="learn-btn" href="spltv.html">LEARN MORE ›</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="produk" id="produk">
+      <h3>PRODUK</h3>
+      <div class="bar" aria-hidden="true"></div>
+
+      <div class="produk-row" role="list">
+        <div class="produk-item flip-card card-entrance" role="listitem" tabindex="0" data-link="jam-motherboard.html" style="animation-delay: 0.0s;">
+          <div class="flip-inner">
+            <div class="flip-front produk-face">
+              <div class="produk-figure card-imgbox"><img src="https://files.catbox.moe/crmfr6.jpg" alt="Jam dari motherboard"></div>
+              <h4>Jam Dari Motherboard Bekas</h4>
+            </div>
+            <div class="flip-back produk-face">
+              <p>Jam kreatif dari parts bekas — unik & ramah lingkungan.</p>
+              <a class="learn-btn" href="jam-motherboard.html">LEARN MORE ›</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="produk-item flip-card card-entrance" role="listitem" tabindex="0" data-link="lampu-tutup.html" style="animation-delay: 0.1s;">
+          <div class="flip-inner">
+            <div class="flip-front produk-face">
+              <div class="produk-figure card-imgbox"><img src="https://files.catbox.moe/l5szuj.jpg" alt="Lampu dari tutup botol"></div>
+              <h4>Lampu dari Tutup Botol</h4>
+            </div>
+            <div class="flip-back produk-face">
+              <p>Lampu estetis yang dibuat dari tutup botol — kreatif & upcycle.</p>
+              <a class="learn-btn" href="lampu-tutup.html">LEARN MORE ›</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="produk-item flip-card card-entrance" role="listitem" tabindex="0" data-link="mug-ecoprint.html" style="animation-delay: 0.2s;">
+          <div class="flip-inner">
+            <div class="flip-front produk-face">
+              <div class="produk-figure card-imgbox"><img src="https://files.catbox.moe/rd2y0q.jpg" alt="Mug ecoprint"></div>
+              <h4>Mug Ecoprint</h4>
+            </div>
+            <div class="flip-back produk-face">
+              <p>Mug unik dengan corak ecoprint — produk ramah lingkungan.</p>
+              <a class="learn-btn" href="mug-ecoprint.html">LEARN MORE ›</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="produk-item flip-card card-entrance" role="listitem" tabindex="0" data-link="meja-ecobrick.html" style="animation-delay: 0.3s;">
+          <div class="flip-inner">
+            <div class="flip-front produk-face">
+              <div class="produk-figure card-imgbox"><img src="https://files.catbox.moe/kijvy4.jpg" alt="Meja ecobrick"></div>
+              <h4>Meja Ecobrick</h4>
+            </div>
+            <div class="flip-back produk-face">
+              <p>Meja kokoh yang terbuat dari ecobrick — solusi daur ulang nyata.</p>
+              <a class="learn-btn" href="meja-ecobrick.html">LEARN MORE ›</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="produk-item flip-card card-entrance" role="listitem" tabindex="0" data-link="lentera-botol.html" style="animation-delay: 0.4s;">
+          <div class="flip-inner">
+            <div class="flip-front produk-face">
+              <div class="produk-figure card-imgbox"><img src="https://files.catbox.moe/bwmgve.jpg" alt="Lentera dari botol"></div>
+              <h4>Lentera dari Botol Bekas</h4>
+            </div>
+            <div class="flip-back produk-face">
+              <p>Lentera ambient hasil upcycle botol — estetik & fungsional.</p>
+              <a class="learn-btn" href="lentera-botol.html">LEARN MORE ›</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="produk-item flip-card card-entrance" role="listitem" tabindex="0" data-link="kalender-tutup.html" style="animation-delay: 0.5s;">
+          <div class="flip-inner">
+            <div class="flip-front produk-face">
+              <div class="produk-figure card-imgbox"><img src="https://files.catbox.moe/mhr7jn.jpg" alt="Kalender dari tutup botol"></div>
+              <h4>Kalender dari Tutup Botol</h4>
+            </div>
+            <div class="flip-back produk-face">
+              <p>Kalender kreatif terbuat dari tutup botol — edukatif & estetik.</p>
+              <a class="learn-btn" href="kalender-tutup.html">LEARN MORE ›</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="kontak" id="kontak">
+      <h3>KONTAK KAMI</h3>
+      <p class="deskripsi">Jika anda memiliki pertanyaan, saran, atau ingin bekerja sama dengan kami,<br>silahkan hubungi dengan mengisi form berikut:</p>
+      <form class="formulir" action="#" method="post">
+        <input type="text" name="nama" placeholder="Nama lengkap" required>
+        <input type="email" name="email" placeholder="Email" required>
+        <textarea name="pesan" placeholder="Tulis pesan anda" rows="5" required></textarea>
+        <button type="submit">KIRIM</button>
+      </form>
+    </section>
+
+    <section class="anggota" id="anggota">
+      <h3>ANGGOTA</h3>
+      <div class="anggota-row">
+        <div class="anggota-card">
+          <div class="anggota-foto"><img src="https://files.catbox.moe/tty913.jpg" alt="Rani"></div>
+          <p><b>Nama:</b> Rani Puspita Sari</p>
+          <p><b>Kelas:</b> X PPLG 1</p>
+          <p><b>Absen:</b> 27</p>
+        </div>
+        <div class="anggota-card" id="fathan-card">
+          <div class="anggota-flip">
+            <div class="anggota-inner">
+              <div class="anggota-face anggota-front">
+                <img src="https://files.catbox.moe/fxisd9.jpg" alt="Fathan Mulia Fahriza">
+              </div>
+              <div class="anggota-face anggota-back">
+                <img src="https://files.catbox.moe/f5an1h.png" alt="Waifu">
+                <div class="caption">🥰</div>
+              </div>
+            </div>
+          </div>
+          <p><b>Nama:</b> Fathan Mulia Fahriza</p>
+          <p><b>Kelas:</b> X PPLG 1</p>
+          <p><b>Absen:</b> 09</p>
+        </div>
+        <div class="anggota-card">
+          <div class="anggota-foto"><img src="https://files.catbox.moe/0nic07.jpg" alt="Khafita"></div>
+          <p><b>Nama:</b> Khafita Chandra Khasih</p>
+          <p><b>Kelas:</b> X PPLG 1</p>
+          <p><b>Absen:</b> 18</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+<footer class="site-footer" role="contentinfo">
+  <div class="site-wrap">
+    <div class="f-col f-brand">
+      <a href="#" class="f-logo">
+        <img src="https://files.catbox.moe/y21lmm.png" alt="Kelompok 8 logo">
+        <span>Kelompok 8</span>
+      </a>
+      <p class="f-text">
+        Inisiatif siswa untuk solusi lingkungan — edukasi, kreativitas, dan aksi nyata. Bergabunglah atau kontak kami untuk kolaborasi.
+      </p>
+
+      <div class="f-social" aria-label="social links">
+        <a class="social" href="#" aria-label="Facebook">
+          <img src="https://www.svgrepo.com/show/521654/facebook.svg" alt="Facebook">
+        </a>
+        <a class="social" href="#" aria-label="TikTok">
+          <img src="https://www.svgrepo.com/show/473806/tiktok.svg" alt="TikTok">
+        </a>
+        <a class="social" href="#" aria-label="LinkedIn">
+          <img src="https://www.svgrepo.com/show/506517/linkedin.svg" alt="LinkedIn">
+        </a>
+        <a class="social" href="#" aria-label="Instagram">
+          <img src="https://www.svgrepo.com/show/494344/instagram.svg" alt="Instagram">
+        </a>
+      </div>
+
+      <div class="footer-logos" aria-hidden="true">
+        <a href="https://smkn1tengaran.sch.id" target="_blank" rel="noopener noreferrer">
+          <img src="https://smkn1tengaran.sch.id/wp-content/uploads/2018/03/SMK-N-1-TENGARAN-png.png" alt="Logo Sekolah">
+        </a>
+        <a href="https://smkn1tengaran.sch.id" target="_blank" rel="noopener noreferrer">
+          <img src="https://smkn1tengaran.sch.id/wp-content/uploads/2019/08/Logo-RPL.png" alt="Logo Jurusan RPL">
+        </a>
+      </div>
+    </div>
+
+    <div class="f-col f-spacer" aria-hidden="true"></div>
+
+    <nav class="f-col f-links" aria-label="Quick links">
+      <div class="group">
+        <h4>Home</h4>
+        <ul>
+          <li><a href="#beranda">Beranda</a></li>
+          <li><a href="#produk">Produk</a></li>
+          <li><a href="#tentang">Tentang</a></li>
+        </ul>
+      </div>
+
+      <div class="group">
+        <h4>Group</h4>
+        <ul>
+          <li><a href="#">Product</a></li>
+          <li><a href="#">About</a></li>
+          <li><a href="#anggota">Anggota</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <div class="f-col f-contact" aria-label="Contact">
+      <h4>Contact Us</h4>
+      <p>kelompok8@example.com</p>
+      <p>+1 (249) 900-2340</p>
+    </div>
+  </div>
+
+  <div class="f-bottom">
+    <p>© <span id="tahun-foot"></span> Kelompok 8 — All rights reserved.</p>
+  </div>
+</footer>
+<script>
+/* init all */
+(function(){
+
+  const VISIBLE_MS = 1100;
+
+  /* splash */
+  function initSplash(){
+    const overlay = document.getElementById('splash-overlay');
+    const logo = document.getElementById('splash-logo');
+    if(!overlay) return;
+
+    function removeSplash(e){
+      if (e.target !== overlay) return;
+      if (overlay.parentNode) {
+        overlay.parentNode.removeChild(overlay);
+        overlay.removeEventListener('transitionend', removeSplash);
+      }
+    }
+
+    function startFadeOut(){
+      if(overlay.classList.contains('splash-fadeout')) return;
+      overlay.addEventListener('transitionend', removeSplash, {once: true});
+      overlay.classList.add('splash-fadeout');
+      if(logo){
+        logo.style.transform = 'scale(1.08) translateY(-6px)';
+        logo.style.opacity = '0';
+      }
+    }
+
+    const timer = setTimeout(startFadeOut, VISIBLE_MS);
+
+    function skip(){
+      clearTimeout(timer);
+      startFadeOut(); 
+      window.removeEventListener('pointerdown', onPointer);
+      window.removeEventListener('keydown', onKey);
+    }
+    function onPointer(){ skip(); }
+    function onKey(e){ if(e.key==='Escape' || e.key===' ' || e.key==='Enter') skip(); }
+
+    window.addEventListener('pointerdown', onPointer, {passive:true});
+    window.addEventListener('keydown', onKey, {passive:true});
+  }
+  
+  /* flip card */
+  function initFlipCards(){
+    const cards = document.querySelectorAll('.flip-card');
+    if(!cards.length) return;
+
+    function closeAllExcept(except){
+      cards.forEach(c => { if(c !== except) c.classList.remove('is-flipped'); });
+    }
+
+    cards.forEach(card => {
+      if(!card.hasAttribute('tabindex')) card.setAttribute('tabindex','0');
+
+      card.addEventListener('click', (e) => {
+        if (e.target.closest('a')) return;
+        const willFlip = !card.classList.contains('is-flipped');
+        if(willFlip) closeAllExcept(card);
+        card.classList.toggle('is-flipped');
+      });
+
+      card.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          const willFlip = !card.classList.contains('is-flipped');
+          if(willFlip) closeAllExcept(card);
+          card.classList.toggle('is-flipped');
+        } else if (e.key === 'Escape'){
+          card.classList.remove('is-flipped');
+        }
+      });
+
+      const link = card.dataset.link;
+      if (link) {
+        const backFace = card.querySelector('.flip-back');
+        if (backFace && !card.querySelector('.learn-btn')) {
+          backFace.addEventListener('click', (ev) => {
+            if (!ev.target.closest('a')) window.location.href = link;
+          });
+        }
+      }
+    });
+
+    document.addEventListener('click', (ev) => {
+      const anyFlipped = Array.from(cards).some(c => c.classList.contains('is-flipped'));
+      if(!anyFlipped) return;
+      if(Array.from(cards).some(c=> c.contains(ev.target))) return;
+      cards.forEach(c => c.classList.remove('is-flipped'));
+    }, {passive:true});
+  }
+
+  /* confetti / easter egg */
+  function initAnggotaConfetti(){
+    const sel = "#fathan-card, #anggota-fathan, .fathan-card, .anggota-card[data-nama='fathan']";
+    const fathan = document.querySelector(sel);
+    if(!fathan) return; 
+
+    if(fathan.dataset._fathanInit === "1") return;
+    fathan.dataset._fathanInit = "1";
+
+    const clickTarget = fathan.querySelector('.anggota-flip') || fathan.querySelector('.anggota-foto') || fathan;
+
+    if(!clickTarget.hasAttribute('tabindex')) clickTarget.setAttribute('tabindex','0');
+    if(!clickTarget.hasAttribute('role')) clickTarget.setAttribute('role','button');
+
+    function makePiece(x,y){
+      const piece = document.createElement('div');
+      piece.className = 'mini-confetti';
+      const size = Math.random()*8 + 6;
+      piece.style.width = size + 'px';
+      piece.style.height = size + 'px';
+      const greens = ['#ffffff','#14a83a','#3fcf6b','#9cf5c0'];
+      piece.style.background = greens[Math.floor(Math.random()*greens.length)];
+      piece.style.left = x + 'px';
+      piece.style.top = y + 'px';
+      document.body.appendChild(piece);
+      return piece;
+    }
+
+    function burstAt(rect, count = 42){
+      const originX = Math.round(rect.left + rect.width/2);
+      const originY = Math.round(rect.top + rect.height/2);
+      for(let i=0;i<count;i++){
+        const p = makePiece(originX, originY);
+        const dx = (Math.random()-0.5)*360;
+        const dy = - (Math.random()*240 + 40);
+        const rotate = Math.random()*720;
+        const dur = 900 + Math.random()*700;
+        p.animate([
+          { transform: 'translate(0,0) rotate(0deg)', opacity:1 },
+          { transform: `translate(${dx}px, ${dy + Math.random()*80}px) rotate(${rotate}deg)`, opacity:0 }
+        ], { duration: dur, easing: 'cubic-bezier(.2,.9,.3,1)', fill:'forwards' });
+        setTimeout(()=> p.remove(), dur + 200);
+      }
+    }
+
+    function toggleFlipAndConfetti(){
+      const was = fathan.classList.toggle('is-flipped');
+      if(was){
+        const rect = fathan.getBoundingClientRect();
+        burstAt(rect, 42);
+      }
+    }
+
+    clickTarget.addEventListener('click', (e) => {
+      if(e.target.closest('a')) return;
+      toggleFlipAndConfetti();
+    });
+
+    clickTarget.addEventListener('keydown', (e) => {
+      if(e.key === 'Enter' || e.key === ' '){
+        e.preventDefault();
+        toggleFlipAndConfetti();
+      } else if (e.key === 'Escape'){
+        fathan.classList.remove('is-flipped');
+      }
+    });
+
+    document.addEventListener('click', (ev) => {
+      if(!fathan.contains(ev.target) && fathan.classList.contains('is-flipped')) {
+        fathan.classList.remove('is-flipped');
+      }
+    }, {passive:true});
+  }
+
+  /* scroll anim */
+  function initScrollAnimations(){
+    const observer = new IntersectionObserver((entries, observer) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.style.animationPlayState = 'running';
+          observer.unobserve(entry.target);
+        }
+      });
+    }, {
+      root: null,
+      rootMargin: '0px 0px -100px 0px', 
+      threshold: 0.1
+    });
+
+    document.querySelectorAll('.card-entrance').forEach(card => {
+      observer.observe(card);
+    });
+  }
+
+  function initAll(){
+    initSplash();
+    initFlipCards();
+    initAnggotaConfetti();
+    initScrollAnimations();
+    const yearElement = document.getElementById('tahun-foot');
+    if (yearElement) {
+        yearElement.textContent = new Date().getFullYear();
+    }
+  }
+  if(document.readyState === 'loading'){
+    document.addEventListener('DOMContentLoaded', initAll);
+  } else initAll();
+
+})();
+</script>
+</body>
+</html>

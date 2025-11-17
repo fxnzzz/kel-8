@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Deskripsi Produk: Lampu Gantung Estetik dari Tutup Botol | Kelompok 8</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+
+/* root & reset */
+:root{
+  --bg: #f6f7f3;
+  --text: #0b0b0b;
+  --muted: rgba(0,0,0,0.66);
+  --green: #14a83a;
+  --max-width: 1500px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{
+  height:100%;
+  /* smooth scroll */
+  scroll-behavior: smooth; 
+}
+body{
+  font-family:"Poppins",system-ui,-apple-system,"Segoe UI",Roboto,Arial;
+  background:var(--bg);
+  color:var(--text);
+  -webkit-font-smoothing:antialiased;
+  line-height:1.6;
+}
+
+/* header */
+header{
+  position:sticky; top:0;
+  display:flex; justify-content:center; z-index:100;
+  background:rgba(255,255,255,0.28);
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px); 
+  border-bottom:1px solid rgba(255,255,255,0.35);
+}
+/* nav */
+.nav{
+  width:100%;max-width:var(--max-width);
+  display:flex;justify-content:space-between;align-items:center;
+  padding:22px 64px;
+}
+.brand{
+  display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit
+}
+.brand img{
+  width:40px;height:40px;object-fit:contain
+}
+/* back button */
+.back-btn{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--green);color:#fff;padding:10px 20px;
+  border-radius:999px;text-decoration:none;font-weight:700;
+  transition:transform .2s ease;font-size:15px;
+  box-shadow:0 8px 20px rgba(20,168,58,0.2);
+}
+.back-btn:hover{
+  transform:translateY(-3px);
+}
+.back-btn svg{
+  width:20px;height:20px;fill:currentColor
+}
+
+/* main */
+main{
+  min-height:calc(100vh - 80px); 
+  padding:40px 0;
+}
+/* hero */
+.hero{
+  width:100%;max-width:1100px;margin:100px auto 40px;
+  text-align:center;
+}
+.hero h1{
+  font-weight:800;font-size:52px;line-height:1.2;
+}
+.hero p{
+  font-size:18px;color:var(--muted);margin-top:10px;
+}
+
+/* deskripsi */
+.deskripsi-wrap{
+  max-width:1000px;margin:60px auto 100px;
+  padding:30px 40px;
+}
+/* content layout */
+.content-layout{
+  display:flex;gap:40px;align-items:flex-start;
+}
+/* image box */
+.img-box{
+  flex:0 0 450px; 
+  height:400px;
+  overflow:hidden;border-radius:18px;
+  box-shadow:0 12px 36px rgba(0,0,0,0.1);
+  background:#fff;padding:20px;
+  display:flex;align-items:center;justify-content:center;
+}
+.img-box img{
+  width:100%;height:100%;object-fit:contain;
+  border-radius:12px;display:block;
+}
+/* content text */
+.content-text{
+  flex:1;
+}
+.content-text h2{
+  font-size:32px;font-weight:700;margin-bottom:20px;
+}
+.content-text p{
+  margin-bottom:22px;line-height:1.8;color:var(--text);
+  opacity:0.95;font-size:16px;
+}
+
+/* animation */
+@keyframes fadeInUp{
+  0%{opacity:0;transform:translateY(30px)}
+  100%{opacity:1;transform:translateY(0)}
+}
+.animated-element{
+  opacity:0;
+  animation:fadeInUp 0.6s cubic-bezier(.2,.9,.3,1) forwards;
+}
+
+/* contact button */
+.contact-btn{
+  display:inline-block;
+  background:linear-gradient(180deg, var(--green), #119a2b);
+  color:#fff;padding:12px 30px;border-radius:999px;
+  text-decoration:none;font-weight:800;margin-top:20px;
+  transition:transform .2s ease;
+}
+.contact-btn:hover{
+  transform:translateY(-3px);
+}
+
+/* footer */
+footer{
+  text-align:center;padding:18px 0;
+  background:#fff;border-top:1px solid rgba(0,0,0,0.05);
+  font-size:14px;color:var(--muted);
+}
+
+/* media queries */
+@media (max-width:1200px){
+  .deskripsi-wrap{padding:30px}
+  .content-layout{flex-direction:column;align-items:center}
+  .img-box{flex:0 0 auto;width:min(100%, 450px);height:auto}
+  .img-box img{height:auto;max-height:400px;object-fit:contain}
+  .content-text{max-width:600px;margin-top:30px}
+}
+@media (max-width:768px){
+  .nav{padding:18px 24px}
+  .hero h1{font-size:40px}
+  .hero{margin-top:80px}
+  .img-box{width:90%;height:300px}
+  .content-text h2{font-size:28px}
+}
+</style>
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <a class="brand" href="index.html"><img src="https://files.catbox.moe/y21lmm.png" alt="Logo"><span class="name">Kelompok 8</span></a>
+      <a class="back-btn" href="index.html#produk"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10.8284 12.0007L15.7782 16.9504L14.364 18.3646L8 12.0007L14.364 5.63678L15.7782 7.05099L10.8284 12.0007Z"></path></svg> KEMBALI</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>Lampu Gantung Estetik dari Tutup Botol</h1>
+      <p>Kap lampu unik yang merangkai ratusan tutup botol, menciptakan efek cahaya yang lembut dan menawan.</p>
+    </section>
+
+    <div class="deskripsi-wrap">
+      <div class="content-layout">
+        <div class="img-box animated-element" style="animation-delay: 0.1s;">
+          <img src="https://files.catbox.moe/l5szuj.jpg" alt="Lampu Tutup Botol">
+        </div>
+        <div class="content-text">
+          <h2 class="animated-element" style="animation-delay: 0.2s;">Deskripsi Produk</h2>
+          <p class="animated-element" style="animation-delay: 0.3s;">Lampu Gantung ini adalah kap lampu dekoratif yang memanfaatkan limbah tutup botol plastik yang diuntai menjadi tirai atau silinder. Warna-warni tutup botol saat tersinari menciptakan pola cahaya yang unik dan hangat, menjadikan lampu ini *statement piece* dalam ruangan.</p>
+
+          <p class="animated-element" style="animation-delay: 0.4s;">Produk ini merupakan contoh kerajinan tangan yang mengubah masalah sampah kecil menjadi solusi pencahayaan yang berkelanjutan dan artistik, sangat cocok untuk desain interior yang berfokus pada *upcycling*.</p>
+
+          <h2 class="animated-element" style="animation-delay: 0.5s;">Proses dan Manfaat</h2>
+          <p class="animated-element" style="animation-delay: 0.6s;">Tutup botol dicuci dan dikelompokkan berdasarkan warna. Tutup botol kemudian dilubangi dan diuntai satu per satu ke senar, menciptakan tirai atau rangkaian panjang. Rangkaian ini lalu diikatkan atau digantung pada rangka dasar kap lampu, membentuk silinder atau bola yang menutupi sumber cahaya.</p>
+
+          <p class="animated-element" style="animation-delay: 0.7s;">Sama seperti kalender, produk ini mengatasi tantangan daur ulang tutup botol yang cenderung lolos dari proses pemilahan standar. Dengan mengumpulkan dan mengolahnya menjadi lampu gantung, produk ini mengurangi mikroplastik potensial dan menunda pembuangan plastik ke TPA.</p>
+
+          <p class="animated-element" style="animation-delay: 0.8s;">Lampu Gantung dari Tutup Botol menawarkan solusi pencahayaan yang ramah lingkungan dengan nilai estetika tinggi. Produk ini sangat cocok untuk dekorasi interior modern atau eklektik, menampilkan kreativitas daur ulang sambil menjadi pusat perhatian yang memancarkan cahaya lembut dan berwarna-warni.</p>
+          
+          <a href="index.html#kontak" class="contact-btn animated-element" style="animation-delay: 0.9s;">Hubungi Kami!</a>
+        </div>
+      </div>
+    </div>
+  </main>
+  
+  <footer>
+    <span id="tahun-foot"></span> &copy; Kelompok 8
+  </footer>
+
+  <script>
+    /* init footer year */
+    const yearElement = document.getElementById('tahun-foot');
+    if (yearElement) {
+        yearElement.textContent = new Date().getFullYear();
+    }
+  </script>
+</body>
+</html>
